@@ -1,0 +1,32 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    env_file: .env
+    environment:
+      PORT: "8000"
+    volumes:
+      - ./models:/models:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    environment:
+      API_URL: http://api:8000
+      API_USER: ${API_USER:-admin}
+      API_PASSWORD: ${API_PASSWORD}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8501:8501"

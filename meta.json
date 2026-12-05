@@ -1,0 +1,41 @@
+{
+  "best_model": "Модель 3",
+  "classes": [
+    {
+      "id": 0,
+      "name": "negative",
+      "title": "Негативный",
+      "score_range": "0-4"
+    },
+    {
+      "id": 1,
+      "name": "neutral",
+      "title": "Нейтральный",
+      "score_range": "5-7"
+    },
+    {
+      "id": 2,
+      "name": "positive",
+      "title": "Позитивный",
+      "score_range": "8-10"
+    }
+  ],
+  "n_features": 1000,
+  "dataset_size": 30000,
+  "class_counts": {
+    "negative": 5079,
+    "neutral": 4191,
+    "positive": 20730
+  },
+  "test_metrics": {
+    "accuracy": 0.733,
+    "macro_f1": 0.636
+  },
+  "trained_at": "2026-12-04T10:29:55",
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "scikit-learn": "1.6.1"
+  }
+}
